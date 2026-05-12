@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════════
+# 🔧 SecureLab Backend - Requirements (Python 3.13 + Windows Compatible)
+# ═══════════════════════════════════════════════════════════
+
+# 🚀 Framework & Server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.6
+pydantic-settings==2.7.1
+
+# 🔐 Firebase & Auth
+firebase-admin==6.6.0
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# ☁️ Cloud Storage
+cloudinary==1.38.0
+
+# 🔍 Security Scanning & Parsing
+requests==2.31.0
+beautifulsoup4==4.12.3
+
+# ⚠️ lxml مشكلتها على Windows مع Python 3.13 - نستخدم html.parser بدلها
+# lxml محذوفة عمداً - راجع scanner_engine.py
+
+# 🔒 SSL & Cryptography (فحص شهادات SSL)
+pyOpenSSL==24.2.1
+cryptography==43.0.3
+
+# 🌐 DNS & WHOIS (تحليل النطاقات)
+python-whois==0.9.4
+dnspython==2.7.0
+
+# 📄 PDF Generation - Server Side
+reportlab==4.2.5
+
+# ⚡ Rate Limiting (حماية الـ API من الإفراط في الاستخدام)
+slowapi==0.1.9
+
+# 🗃️ Caching (تسريع الفحوصات المتكررة)
+cachetools==5.5.0
+
+# ✅ URL Validation (التحقق من صحة الروابط)
+validators==0.34.0
+
+# Async
+aiohttp==3.11.11
+aiofiles==23.2.1
+httpx==0.28.1
+python-multipart==0.0.20
+
+# ⏱️ Async Throttle (تحكم في سرعة الفحص المتوازي)
+asyncio-throttle==1.0.2
+
+# 🔧 Config
+python-dotenv==1.0.1
+
+# 📊 PDF Generation - Legacy Fallback
+fpdf2==2.8.2

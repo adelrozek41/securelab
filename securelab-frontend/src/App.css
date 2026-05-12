@@ -1,0 +1,14 @@
+/* App.css — SecureLab Dark Theme */
+
+/* حالة التحميل */
+.loading-overlay {
+  backdrop-filter: blur(6px);
+  background: rgba(10, 22, 40, 0.85);
+}
+
+/* تحسين الأنيميشن للصفحات */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: page-enter 0.35s ease-out forwards; }

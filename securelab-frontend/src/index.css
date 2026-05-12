@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&family=Changa:wght@400;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── متغيرات الثيم الداكن ─── */
+:root {
+  --navy-900: #030812;
+  --navy-800: #060e1a;
+  --navy-700: #0a1628;
+  --navy-600: #0d1f3c;
+  --navy-500: #102a4c;
+  --navy-400: #1a1040;
+  --blue-accent: #2563eb;
+  --blue-light: #60a5fa;
+  --blue-glow: rgba(37, 99, 235, 0.18);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-bg-hover: rgba(255, 255, 255, 0.07);
+}
+
+/* ─── خلفية الموقع الداكنة ─── */
+body {
+  background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 60%, #0a1628 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ─── Scrollbar مخصص ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a1628; }
+::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.4); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(37,99,235,0.7); }
+
+/* ─── كارد داكن ─── */
+.dark-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s;
+}
+.dark-card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--border-medium);
+}
+
+/* ─── حركات مخصصة ─── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fade-in-up 0.45s ease-out forwards; }
+
+@keyframes scan-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+  50%       { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+}
+.animate-scan-pulse { animation: scan-pulse 2s infinite; }
+
+@keyframes glow-border {
+  0%, 100% { border-color: rgba(37,99,235,0.3); }
+  50%       { border-color: rgba(37,99,235,0.7); }
+}
+.animate-glow-border { animation: glow-border 2.5s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* ─── Loading overlay ─── */
+.loading-overlay {
+  backdrop-filter: blur(6px);
+  background: rgba(10, 22, 40, 0.85);
+}
+
+/* ─── Input داكن ─── */
+.dark-input {
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid var(--border-medium) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.dark-input:focus {
+  background: rgba(255,255,255,0.09) !important;
+  border-color: rgba(37,99,235,0.6) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+.dark-input::placeholder { color: var(--text-muted); }
+
+/* ─── زر أساسي ─── */
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary:hover  { background: #1d4ed8; }
+.btn-primary:active { transform: scale(0.98); }
+
+/* ─── زر ثانوي ─── */
+.btn-secondary {
+  background: rgba(255,255,255,0.07);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.12); }
+
+/* ─── Tabs داكنة ─── */
+.dark-tabs {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 4px;
+}
+.dark-tab-active {
+  background: rgba(37,99,235,0.25);
+  color: #60a5fa !important;
+  border: 1px solid rgba(37,99,235,0.35);
+  border-radius: 9px;
+}
+.dark-tab-inactive {
+  color: var(--text-secondary);
+}
+.dark-tab-inactive:hover { color: var(--text-primary); }
+
+/* ─── Badge ثغرات ─── */
+.severity-critical { background: rgba(220,38,38,0.2);  color: #fca5a5; border: 1px solid rgba(220,38,38,0.3); }
+.severity-high     { background: rgba(220,38,38,0.15); color: #fca5a5; border: 1px solid rgba(220,38,38,0.25);}
+.severity-medium   { background: rgba(234,179,8,0.15); color: #fde68a; border: 1px solid rgba(234,179,8,0.25); }
+.severity-low      { background: rgba(37,99,235,0.15); color: #93c5fd; border: 1px solid rgba(37,99,235,0.25); }
+
+/* ─── طباعة وتصدير PDF ─── */
+@media print {
+  body { background: white !important; color: #111 !important; }
+  nav, button, .no-print { display: none !important; }
+  .dark-card { background: #fff !important; border: 1px solid #e2e8f0 !important; }
+}
+
+/* ─── الخطوط حسب الاتجاه ─── */
+[dir="rtl"] { font-family: 'Cairo', 'Tajawal', 'Changa', system-ui, sans-serif !important; }
+[dir="ltr"] { font-family: 'Cairo', system-ui, sans-serif !important; }
